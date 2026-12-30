@@ -4,5 +4,5 @@ from selenium.webdriver.common.by import By
 class BasePageLocators:
     CONSTRUCTOR_LINK = (By.XPATH, "//p[text()='Конструктор']")
     FEED_LINK = (By.XPATH, "//p[text()='Лента Заказов']")
-    # Любое открытое окно, в том числе окно загрузки
-    OPENED_MODAL = (By.XPATH, "//*[contains(@class, 'Modal_modal_opened')]")
+    # Тёмный фон под всплывающими окнами. Их на странице несколько, обычно все скрыты
+    MODAL_OVERLAY = (By.XPATH, "//div[contains(@class, 'Modal_modal_overlay')]")
