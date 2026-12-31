@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
 from data import TEMPORARY_ORDER_NUMBER, Urls
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
@@ -41,10 +40,7 @@ class MainPage(BasePage):
     @allure.step("Ждём настоящий номер заказа")
     def get_order_number(self):
         # Сначала в окне нет текста, потом появляется 9999 и только потом номер заказа
-        WebDriverWait(self.driver, 20).until(
-            lambda driver: self.get_element_text(MainPageLocators.ORDER_NUMBER)
-            not in ['', TEMPORARY_ORDER_NUMBER]
-        )
+        self.wait_for_text_not_in(MainPageLocators.ORDER_NUMBER, ['', TEMPORARY_ORDER_NUMBER])
         return self.get_element_text(MainPageLocators.ORDER_NUMBER)
 
     @allure.step("Создаём заказ и возвращаем его номер")

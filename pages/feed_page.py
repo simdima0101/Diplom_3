@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
 from locators.feed_page_locators import FeedPageLocators
 from pages.base_page import BasePage
 
@@ -20,11 +19,11 @@ class FeedPage(BasePage):
 
     @allure.step("Ждём, пока счётчик «Выполнено за всё время» станет больше {old_value}")
     def wait_for_total_counter_to_increase(self, old_value):
-        WebDriverWait(self.driver, 20).until(lambda driver: self.get_total_counter() > old_value)
+        self.wait_for_number_to_increase(FeedPageLocators.TOTAL_COUNTER, old_value)
 
     @allure.step("Ждём, пока счётчик «Выполнено за сегодня» станет больше {old_value}")
     def wait_for_today_counter_to_increase(self, old_value):
-        WebDriverWait(self.driver, 20).until(lambda driver: self.get_today_counter() > old_value)
+        self.wait_for_number_to_increase(FeedPageLocators.TODAY_COUNTER, old_value)
 
     @allure.step("Проверяем, что заказ {order_number} есть в разделе «В работе»")
     def is_order_in_progress(self, order_number):
